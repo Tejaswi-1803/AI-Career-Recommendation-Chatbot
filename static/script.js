@@ -10,40 +10,48 @@ const assessmentButton = document.getElementById("assessmentButton");
 
 function formatBotMessage(message) {
 
-    // Convert special HTML characters first
+    // Escape HTML characters
     message = message
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
 
-    // Bold text: **text**
+    // Convert ### headings
+    message = message.replace(
+        /^###\s*(.+)$/gm,
+        '<h3>$1</h3>'
+    );
+
+    // Convert **bold text**
     message = message.replace(
         /\*\*(.*?)\*\*/g,
         "<strong>$1</strong>"
     );
 
-    // Headings: ### text
+    // Convert bullet points beginning with -
     message = message.replace(
-        /^### (.*)$/gm,
-        "<h3>$1</h3>"
+        /^\s*-\s+(.+)$/gm,
+        "<li>$1</li>"
     );
 
-    // Horizontal separator
+    // Convert bullet points beginning with *
     message = message.replace(
-        /^---$/gm,
+        /^\s*\*\s+(.+)$/gm,
+        "<li>$1</li>"
+    );
+
+    // Convert numbered points such as:
+    // 1. Backend Developer
+    // 2. Systems Engineer
+    message = message.replace(
+        /^\s*\d+\.\s+(.+)$/gm,
+        "<li>$1</li>"
+    );
+
+    // Convert horizontal lines
+    message = message.replace(
+        /^\s*---+\s*$/gm,
         "<hr>"
-    );
-
-    // Bullet points
-    message = message.replace(
-        /^\* (.*)$/gm,
-        "<li>$1</li>"
-    );
-
-    // Numbered lists
-    message = message.replace(
-        /^\d+\.\s+(.*)$/gm,
-        "<li>$1</li>"
     );
 
     // Convert line breaks
@@ -51,7 +59,6 @@ function formatBotMessage(message) {
 
     return message;
 }
-
 
 // =====================================================
 // ADD MESSAGE TO CHAT
