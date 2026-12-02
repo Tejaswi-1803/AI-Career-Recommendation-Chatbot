@@ -3,65 +3,197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Career Recommendation Chatbot</title>
+
+    <meta name="theme-color" content="#2457d6">
+    <meta name="description" content="AI-powered career guidance, skill recommendations and interview preparation for students.">
+
+    <title>AI Career Assistant</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <div class="chat-container">
+    <main class="chat-container">
 
-        <div class="chat-header">
-            <div>
-                <h1>🤖 AI Career Assistant</h1>
-                <p>Find the right career path for you</p>
+        <!-- HEADER -->
+        <header class="chat-header">
+
+            <div class="header-info">
+
+                <div class="header-icon">🤖</div>
+
+                <div class="header-text">
+                    <h1>AI Career Assistant</h1>
+                    <p>Your personal guide to career growth</p>
+                </div>
+
             </div>
-        </div>
 
-        <div class="chat-box" id="chatBox">
+            <div class="header-actions">
 
-            <div class="message bot-message">
+                <div class="assistant-status">
+                    <span class="status-dot"></span>
+                    AI Assistant
+                </div>
+
+                <button
+                    id="clearButton"
+                    class="new-chat-button"
+                    type="button"
+                    title="Start a new conversation"
+                >
+                    <span>＋</span> New Chat
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+        <section
+            class="chat-box"
+            id="chatBox"
+            aria-live="polite"
+            aria-label="Chat conversation"
+        >
+
+            <div class="welcome-message message bot-message">
+
                 <div class="avatar">🤖</div>
+
                 <div class="message-content">
-                    <p>
-                        Hi! 👋 I'm your AI Career Recommendation Assistant.
-                    </p>
+
+                    <p>Hi! 👋 Welcome to your AI Career Assistant.</p>
 
                     <p>
-                        I'll help you find suitable career paths,
-                        skills, and courses based on your profile.
+                        I can help you discover suitable career paths,
+                        identify skill gaps, prepare for interviews
+                        and build learning roadmaps.
                     </p>
 
-                    <p>
-                        Let's get started!
-                    </p>
+                    <p>How would you like to get started?</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUGGESTED PROMPTS -->
+            <div class="suggestion-panel" id="suggestionPanel">
+
+                <p class="suggestion-heading">Explore what I can help with</p>
+
+                <div class="suggestion-grid">
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-prompt="I am a beginner. Help me create a software engineering learning roadmap."
+                    >
+                        <span class="suggestion-icon">💻</span>
+                        <span>
+                            <strong>Career Roadmap</strong>
+                            <small>Plan your learning journey</small>
+                        </span>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-prompt="Help me identify the technical skills I need to improve for placements."
+                    >
+                        <span class="suggestion-icon">📚</span>
+                        <span>
+                            <strong>Skill Development</strong>
+                            <small>Identify your skill gaps</small>
+                        </span>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-prompt="Help me prepare for a software engineering interview."
+                    >
+                        <span class="suggestion-icon">🎯</span>
+                        <span>
+                            <strong>Interview Preparation</strong>
+                            <small>Practice technical questions</small>
+                        </span>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="suggestion-card"
+                        data-prompt="What career options are suitable for a B.Tech CSE student?"
+                    >
+                        <span class="suggestion-icon">🚀</span>
+                        <span>
+                            <strong>Explore Careers</strong>
+                            <small>Discover career opportunities</small>
+                        </span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CAREER ASSESSMENT -->
+        <div class="assessment-area">
+
+            <div class="assessment-info">
+                <span class="assessment-icon">🎯</span>
+
+                <div>
+                    <strong>Not sure where to start?</strong>
+                    <small>Take a short assessment to explore suitable career paths.</small>
                 </div>
             </div>
 
-        </div>
-        <div class="assessment-area">
-    <button id="assessmentButton">
-        🎯 Start Career Assessment
-    </button>
-</div>
-
-        <div class="input-area">
-
-            <input
-                type="text"
-                id="userInput"
-                placeholder="Type your message..."
-                autocomplete="off"
-            >
-
-            <button id="sendButton">
-                Send
+            <button id="assessmentButton" type="button">
+                Start Career Assessment
+                <span>→</span>
             </button>
 
         </div>
 
-    </div>
+
+        <!-- MESSAGE INPUT -->
+        <form class="input-area" id="chatForm">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask about careers, skills, learning paths or interviews..."
+                autocomplete="off"
+                maxlength="4000"
+                aria-label="Type your message"
+            >
+
+            <button id="sendButton" type="submit">
+                Send
+                <span>➤</span>
+            </button>
+
+        </form>
+
+
+        <!-- FOOTER -->
+        <footer class="chat-footer">
+            <span>✦</span>
+            Powered by AI · Career guidance made simpler
+            <p>AI-generated guidance may contain mistakes. Verify important information.</p>
+        </footer>
+
+    </main>
+
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 
