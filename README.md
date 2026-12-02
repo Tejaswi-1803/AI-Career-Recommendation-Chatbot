@@ -17,3 +17,6 @@ The AI analyzes the student's profile and provides a personalized career recomme
 The system provides multiple suitable career options and explains why each career matches the student's profile.
 
 ![Top Career Matches](screenshots/career-matches.png)
+
+DEPLOYED LINK:
+https://ai-career-recommendation-chatbot-b1cg.onrender.com/
